@@ -8,7 +8,8 @@ THEOS_BUILD_DIR = debs
 # purpose (SBWallpaperView, SBUIController, SBIconController).
 GO_EASY_ON_ME = 1
 
-include theos/makefiles/common.mk
+THEOS ?= /opt/theos
+include $(THEOS)/makefiles/common.mk
 
 export VERSION = 0.3.2
 
