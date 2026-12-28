@@ -28,10 +28,10 @@
  * wallpaper image with no manual image copying -- this exact pattern is
  * already proven working in the sibling osexperience project's
  * OSDesktopPane on this same device/build (iOS 6 has no SBWallpaperController,
- * so SBWallpaperView is built directly). variant 0 = home screen (matches
- * osexperience's usage for a home-screen-styled pane); not otherwise
- * documented -- confirm the on-screen image is the home wallpaper, not the
- * lock screen one, when testing.
+ * so SBWallpaperView is built directly). variant 1 = home screen, 0 = lock
+ * screen: confirmed in the 6.1.3 SpringBoard binary, where -[SBUIController
+ * init] passes 1 and -[SBSlidingAlertDisplay updateDesktopImage:] passes 0.
+ * They only look different when the two wallpapers are set separately.
  *
  * Build (on-device theos, see project CLAUDE.md / SETUP.md):
  *   cd /var/root/WallpaperParallax
@@ -211,7 +211,7 @@ static SBWallpaperView *createOurWallpaperView(void) {
     }
 
     SBWallpaperView *ours = [[objc_getClass("SBWallpaperView") alloc]
-        initWithOrientation:orientation variant:0];
+        initWithOrientation:orientation variant:1]; /* 1 = home screen */
     attachOursNextToStock(ours, stock);
 
     SWPLog(@"[WallpaperParallax] created own SBWallpaperView %@ frame=%@ orientation=%d "
