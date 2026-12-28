@@ -23,7 +23,7 @@ jobs:
       - uses: ./.github/actions/setup-theos
 
       - name: Build package
-        run: make package FINALPACKAGE=1
+        run: make package FINALPACKAGE=1 SWP_LOG=0
 
       # Catches the easy mistake of tagging before bumping the Makefile's
       # VERSION / control's Version -- otherwise the release's tag and the
