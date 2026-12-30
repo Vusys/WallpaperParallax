@@ -269,7 +269,25 @@ static void ensureOurWallpaperView(void) {
      * needs fixing, while nothing we do renders at all. .window is nil the
      * instant any ancestor drops off the live hierarchy, so it's the
      * correct liveness check here. */
-    if (sOurWallpaperView.window) return; /* actually on-screen -- nothing else to do */
+    if (sOurWallpaperView.window) {
+        /* On-screen, but maybe in the wrong place. -restoreIconListAnimated:...
+         * moves the icons to index 0 and then stock to index 0, so if we were
+         * already attached we end up in front of the icons and cover them.
+         * The iPad pinch-to-home gesture always does this: -_suspendGestureBegan
+         * restores the icon list twice (seen in the 6.1.3 binary). */
+        UIView *parent = stock.superview;
+        if (parent && sOurWallpaperView.superview == parent) {
+            NSArray *views = parent.subviews;
+            NSUInteger stockIndex = [views indexOfObjectIdenticalTo:stock];
+            NSUInteger ourIndex = [views indexOfObjectIdenticalTo:sOurWallpaperView];
+            if (ourIndex != stockIndex + 1) {
+                SWPLog(@"[WallpaperParallax] fixing view order (stock=%lu ours=%lu)",
+                      (unsigned long)stockIndex, (unsigned long)ourIndex);
+                [parent insertSubview:sOurWallpaperView aboveSubview:stock];
+            }
+        }
+        return;
+    }
 
     if (!stock || !stock.superview) return; /* heal on the next opportunity instead */
 

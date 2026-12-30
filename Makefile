@@ -11,7 +11,7 @@ GO_EASY_ON_ME = 1
 THEOS ?= /opt/theos
 include $(THEOS)/makefiles/common.mk
 
-export VERSION = 0.3.2
+export VERSION = 0.3.3
 
 # Heavy NSLog trajectory/state instrumentation (heartbeat, scroll, zoom,
 # re-attach) -- deliberately left in and on by default, since this device's
